@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* ===== THEME TOKENS ===== */
+@theme inline {
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+}
+
+/* ===== BASE ===== */
+* { -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+@keyframes circleProgress {
+  from { stroke-dashoffset: var(--circumference); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ANIMATION CLASSES ===== */
+.anim-fade-up  { animation: fadeInUp 0.5s ease-out forwards; }
+.anim-fade     { animation: fadeIn 0.3s ease-out forwards; }
+.anim-scale    { animation: scaleIn 0.4s ease-out forwards; }
+.anim-slide-up { animation: slideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+
+.anim-stagger-1 { animation-delay: 0.05s; }
+.anim-stagger-2 { animation-delay: 0.1s; }
+.anim-stagger-3 { animation-delay: 0.15s; }
+.anim-stagger-4 { animation-delay: 0.2s; }
+.anim-stagger-5 { animation-delay: 0.25s; }
+
+.anim-float { animation: float 3s ease-in-out infinite; }
+
+.progress-bar-fill { animation: progressFill 1s ease-out forwards; }
+
+.circle-progress { animation: circleProgress 1.2s ease-out forwards; }
+
+.stat-number { animation: countUp 0.6s ease-out forwards; }
+
+/* ===== CARD HOVER ===== */
+.project-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.project-card:hover  { transform: translateY(-2px); box-shadow: 0 12px 40px -12px rgba(0,0,0,0.15); }
+.project-card:active { transform: translateY(0) scale(0.99); }
+
+/* ===== TOGGLE BUTTONS ===== */
+.type-toggle { transition: all 0.25s ease; }
+.type-toggle.active-saving {
+  background: #059669;
+  color: white;
+  box-shadow: 0 4px 14px -3px rgba(5, 150, 105, 0.4);
+}
+.type-toggle.active-expense {
+  background: #ef4444;
+  color: white;
+  box-shadow: 0 4px 14px -3px rgba(239, 68, 68, 0.4);
+}
+
+/* ===== FILTER PILLS ===== */
+.filter-pill { transition: all 0.25s ease; }
+.filter-pill.active {
+  background: #059669;
+  color: white;
+  box-shadow: 0 2px 8px -2px rgba(5, 150, 105, 0.4);
+}
+
+/* ===== INPUTS ===== */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+/* ===== PROGRESS RING ===== */
+.progress-ring-bg   { stroke: #e5e7eb; }
+.progress-ring-fill {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s ease-out;
+}
+
+/* ===== STATUS DOT ===== */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-illustration { animation: float 3s ease-in-out infinite; }
+
+/* ===== SKELETON ===== */
+.skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ===== DELETE BTN ===== */
+.btn-danger { transition: all 0.2s ease; }
+.btn-danger:hover { background: #fecaca; }
+
+/* ===== SAFE AREA ===== */
+@supports (padding: env(safe-area-inset-bottom)) {
+  #fab-btn {
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+}
